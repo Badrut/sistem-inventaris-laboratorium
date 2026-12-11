@@ -1,0 +1,61 @@
+from barang import Barang
+
+
+class Menu:
+    def __init__(self, data_inventaris):
+        self.data = data_inventaris
+
+    def tambah(self):
+        kode = input("Kode barang: ").upper()
+        nama = input("Nama barang: ")
+        kategori = input("Kategori: ")
+        jumlah = int(input("Jumlah: "))
+        kondisi = input("Kondisi (Baik/Rusak Ringan/Rusak Berat): ")
+        barang = Barang(kode, nama, kategori, jumlah, kondisi)
+
+        if self.data.tambah(barang):
+            print("Barang berhasil ditambahkan")
+        else:
+            print("Kode barang sudah terdaftar")
+
+    def tampilkan(self):
+        daftar = self.data.semua()
+        if not daftar:
+            print("Inventaris masih kosong")
+        for barang in daftar:
+            print(barang.tampilkan_info())
+
+    def cari(self):
+        hasil = self.data.cari(input("Kode atau nama: "))
+        if not hasil:
+            print("Barang tidak ditemukan")
+        for barang in hasil:
+            print(barang.tampilkan_info())
+
+    def jalankan(self):
+        while True:
+            print("=== INVENTARIS LAB KOMPUTER ===")
+            print("1. Tambah Barang")
+            print("2. Tampilkan Inventaris")
+            print("3. Cari Barang")
+            print("0. Keluar")
+            pilihan = input("Pilih menu: ")
+
+            if pilihan == "1":
+                self.tambah()
+            elif pilihan == "2":
+                self.tampilkan()
+            elif pilihan == "3":
+                self.cari()
+            elif pilihan == "0":
+                print("Program selesai")
+                break
+            else:
+                print("Pilihan tidak valid")
+
+
+if __name__ == "__main__":
+    from database import Database
+    from data_inventaris import DataInventaris
+
+    Menu(DataInventaris(Database(":memory:"))).jalankan()
