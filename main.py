@@ -1,5 +1,14 @@
+from database import Database
+from data_inventaris import DataInventaris
+from menu import Menu
+ 
+ 
 def main():
-    print("=== APLIKASI INVENTARIS LAB KOMPUTER ===")
-
+    db = Database()
+    data_inventaris = DataInventaris(db)
+    menu = Menu(data_inventaris)
+    menu.jalankan()
+ 
+ 
 if __name__ == "__main__":
     main()
