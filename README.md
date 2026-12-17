@@ -23,9 +23,9 @@ python main.py
 ## Anggota dan peran
 | Nama | NIM | Peran | File |
 |------|-----|-------|------|
-| Muhammad Badruttamam | 21106232610052 | Developer 1 (Leader) | main.py, database.py |
+| Muhammad Badruttamam | 21106232610053 | Developer 1 (Leader) | main.py, database.py |
 | Alexander Henrry Kent Abimanyu | 21106232610008 | Developer 2 | barang.py |
-| Asti Hndayani | 21106232610019 | Developer 3 | data_inventaris.py |
+| Asti Handayani | 21106232610019 | Developer 3 | data_inventaris.py |
 | Vania Puspita Sari | 21106232610084 | Developer 4 | menu.py |
 
 ## Ringkasan pengujian
